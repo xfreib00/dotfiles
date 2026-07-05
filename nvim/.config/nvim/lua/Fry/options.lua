@@ -32,23 +32,3 @@ vim.opt.hlsearch = true                     -- Highlight search results
 vim.opt.textwidth = 80                      -- Push cursor to new line after 80 characters
 vim.opt.termguicolors = true
 vim.opt.colorcolumn = "80"
-
---[[
-vim.api.nvim_create_autocmd("User", {
-	pattern = "PackerCompileDone",
-	callback = function()
-		vim.cmd "CatppuccinCompile"
-		vim.defer_fn(function()
-			vim.cmd "colorscheme catppuccin"
-		end, 0) -- Defered for live reloading
-	end
-})
-
-vim.api.nvim_create_autocmd("BufWritePost", {
-	pattern = { "plugins.lua", "catppuccin.lua" },
-	callback = function()
-		vim.cmd "PackerCompile"
-	end
-})
-
---]]
