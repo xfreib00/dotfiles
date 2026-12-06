@@ -16,18 +16,11 @@ return {
                 }
             },
             {
-                "WhoIsSethDaniel/mason-tool-installer.nvim",
-                opts = {
-                        ensure_installed = {
-                            "lua_ls",
-                            "clangd",
-                        }
-                },
-                dependencies = {"mason-org/mason.nvim"}
-            },
-            {
                 "mason-org/mason-lspconfig.nvim",
-                opts = {},
+                opts = {
+                    ensure_installed = { "lua_ls", "clangd" },
+                },
+                dependencies = { "mason-org/mason.nvim" },
             },
             { "saghen/blink.cmp" }
         }
