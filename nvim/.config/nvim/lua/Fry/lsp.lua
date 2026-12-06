@@ -3,6 +3,17 @@ local caps = blink.get_lsp_capabilities()
 vim.lsp.config("*", {
     capabilities = caps,
 })
+vim.lsp.config("clangd", {
+    cmd = {
+        "clangd",
+        "--background-index",
+        "--clang-tidy",
+        "--header-insertion=iwyu",
+        "--completion-style=detailed",
+        "--fallback-style=llvm",
+    },
+    filetypes = { "c", "cpp", "objc", "objcpp", "cuda" },
+})
 
 local keymap = vim.keymap -- for conciseness
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -11,6 +22,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- Buffer local mappings.
     -- See `:help vim.lsp.*` for documentation on any of the below functions
     local opts = { buffer = ev.buf, silent = true }
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
 
     -- set keybinds
     opts.desc = "Show LSP references"
@@ -54,11 +66,29 @@ vim.api.nvim_create_autocmd("LspAttach", {
     keymap.set("n", "K", vim.lsp.buf.hover, opts) -- show documentation for what is under cursor
 
     opts.desc = "Restart LSP"
-    keymap.set("n", "<leader>rs", ":LspRestart<CR>", opts) -- mapping to restart lsp if necessary
+    keymap.set("n", "<leader>rs", ":lsp restart<CR>", opts) -- mapping to restart lsp if necessary
+
+    opts.desc = "Format buffer or selection"
+    keymap.set({ "n", "v" }, "<leader>cf", function()
+      vim.lsp.buf.format({ async = true })
+    end, opts)
+
+    opts.desc = "Toggle inlay hints"
+    keymap.set("n", "<leader>ih", function()
+      vim.lsp.inlay_hint.enable(
+        not vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf }),
+        { bufnr = ev.buf }
+      )
+    end, opts)
+
+    if client and client.name == "clangd" then
+      opts.desc = "Switch source/header"
+      keymap.set("n", "<leader>gh", "<cmd>LspClangdSwitchSourceHeader<CR>", opts)
+    end
   end,
 })
 
--- vim.lsp.inlay_hint.enable(true)
+vim.lsp.inlay_hint.enable(true)
 
 local severity = vim.diagnostic.severity
 
