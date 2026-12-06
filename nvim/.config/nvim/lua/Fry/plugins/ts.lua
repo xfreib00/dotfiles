@@ -1,24 +1,31 @@
 return {
     "nvim-treesitter/nvim-treesitter",
-    branch = "master",
+    branch = "main",
     lazy = false,
     build = ":TSUpdate",
     config = function()
-        local ts_config = require("nvim-treesitter.configs")
+        local ts = require("nvim-treesitter")
+        ts.setup()
+        ts.install({ "vimdoc", "c", "cpp", "lua", "rust", "bash" })
 
-        ts_config.setup({
-            -- A list of parser names, or "all"
-            ensure_installed = {
-                "vimdoc", "c", "lua", "rust", "bash"
-            },
-            auto_install = true,
-            indent = {
-                enable = true
-            },
-            highlight = {
-                enable = true,
-                additional_vim_regex_highlighting = false,
-            },
+        local installing = {}
+        vim.api.nvim_create_autocmd("FileType", {
+            callback = function(ev)
+                if pcall(vim.treesitter.start, ev.buf) then
+                    vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                    return
+                end
+
+                if vim.bo[ev.buf].buftype ~= "" then
+                    return
+                end
+
+                local lang = vim.treesitter.language.get_lang(ev.match)
+                if lang and not installing[lang] and vim.tbl_contains(ts.get_available(), lang) then
+                    installing[lang] = true
+                    ts.install({ lang })
+                end
+            end,
         })
-    end
+    end,
 }
