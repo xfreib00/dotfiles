@@ -2,6 +2,7 @@ require "Fry.options"
 require "Fry.keymaps"
 require "Fry.lazy_init"
 require "Fry.lsp"
+pcall(require, "Fry.local")
 --require "Fry.plugins"
 --require "Fry.cmp"
 --require "Fry.catppuccin"

@@ -34,7 +34,7 @@ keymap("n", "<M-h>", ":vertical resize -2<CR>", opts)
 keymap("n", "<M-l>", ":vertical resize +2<CR>", opts)
 
 -- enable/disable spellcheck
-keymap("n", "<leader>s", ":set spell!", opts)
+keymap("n", "<leader>s", ":set spell!<CR>", opts)
 
 -- enable tree
 --keymap("n", "<leader>e", ":Lex 30<cr>", opts)
@@ -43,7 +43,7 @@ keymap("n", "<leader>s", ":set spell!", opts)
 vim.keymap.set("n", "<leader>E", vim.cmd.Ex)
 
 -- Fix spelling for current word
-keymap("n", "<leader>f", "1z=", opts)
+keymap("n", "<leader>z", "1z=", opts)
 
 -- switch buffers
 keymap("n", "<TAB>", ":bnext<CR>", opts)
