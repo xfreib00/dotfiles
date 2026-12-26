@@ -1,0 +1,10 @@
+[Unit]
+Description=Rotate SDDM Astronaut wallpaper before login
+Before=sddm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/sddm-wallpaper-rotate
+
+[Install]
+WantedBy=display-manager.service
