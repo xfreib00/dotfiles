@@ -1,8 +1,6 @@
 [user]
 	name = Adam Freiberg
-	email = freiberg.822@gmail.com
-	mail = freiberg.822@gmail.com
-	signingkey = freiberg.822@gmail.com
+	email = 44680966+xfreib00@users.noreply.github.com
 [push]
 	default = matching
 [color]
@@ -42,3 +40,9 @@
 	helper = cache
 [init]
 	defaultBranch = main
+[core]
+	whitespace = trailing-space,space-before-tab
+[color "diff"]
+	whitespace = red reverse
+[include]
+	path = ~/.gitconfig.local
