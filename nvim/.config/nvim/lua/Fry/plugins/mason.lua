@@ -27,13 +27,7 @@ return {
             },
             {
                 "mason-org/mason-lspconfig.nvim",
-                opts = {
-                    handlers = {
-                        function(server_name)
-                            require("lspconfig")[server_name].setup({})
-                        end,
-                    }
-                }
+                opts = {},
             },
             { "saghen/blink.cmp" }
         }
