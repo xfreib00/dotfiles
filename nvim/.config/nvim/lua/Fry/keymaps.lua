@@ -9,9 +9,6 @@
 -- set options
 local opts = { noremap = true, silent = true }
 
--- set terminal options
-local term_opts = { silent = true }
-
 -- alias for mapping function
 local keymap = vim.api.nvim_set_keymap
 
@@ -35,9 +32,6 @@ keymap("n", "<M-l>", ":vertical resize +2<CR>", opts)
 
 -- enable/disable spellcheck
 keymap("n", "<leader>s", ":set spell!<CR>", opts)
-
--- enable tree
---keymap("n", "<leader>e", ":Lex 30<cr>", opts)
 
 -- return to tree
 vim.keymap.set("n", "<leader>E", vim.cmd.Ex)
