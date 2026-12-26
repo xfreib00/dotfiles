@@ -1,24 +1,20 @@
 return {
     "nvim-treesitter/nvim-treesitter",
-    branch = "master",
+    branch = "main",
     lazy = false,
     build = ":TSUpdate",
     config = function()
-        local ts_config = require("nvim-treesitter.configs")
+        local ts = require("nvim-treesitter")
+        ts.setup()
+        ts.install({ "vimdoc", "c", "lua", "rust", "bash" })
 
-        ts_config.setup({
-            -- A list of parser names, or "all"
-            ensure_installed = {
-                "vimdoc", "c", "lua", "rust", "bash"
-            },
-            auto_install = true,
-            indent = {
-                enable = true
-            },
-            highlight = {
-                enable = true,
-                additional_vim_regex_highlighting = false,
-            },
+        vim.api.nvim_create_autocmd("FileType", {
+            group = vim.api.nvim_create_augroup("TreesitterStart", { clear = true }),
+            callback = function(args)
+                if pcall(vim.treesitter.start, args.buf) then
+                    vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                end
+            end,
         })
-    end
+    end,
 }

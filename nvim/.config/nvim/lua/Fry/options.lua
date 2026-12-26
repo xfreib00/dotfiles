@@ -32,3 +32,14 @@ vim.opt.hlsearch = true                     -- Highlight search results
 vim.opt.textwidth = 80                      -- Push cursor to new line after 80 characters
 vim.opt.termguicolors = true
 vim.opt.colorcolumn = "80"
+vim.opt.autoread = true
+
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
+  group = vim.api.nvim_create_augroup("AutoRead", { clear = true }),
+  pattern = "*",
+  callback = function()
+    if vim.fn.getcmdwintype() == "" then
+      vim.cmd("checktime")
+    end
+  end,
+})
