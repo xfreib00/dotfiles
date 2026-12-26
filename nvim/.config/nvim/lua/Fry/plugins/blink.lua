@@ -4,12 +4,11 @@ return {
     lazy = false,
     dependencies = {
       "rafamadriz/friendly-snippets",
-      "L3MON4D3/LuaSnip",
     },
     version = "v1.*",
     opts = {
       snippets = {
-        preset = 'luasnip',
+        preset = 'default',
       },
 
       keymap = {
