@@ -1,3 +1,4 @@
 db/
 nvim/.config/nvim/lua/Fry/local.lua
 nvim.log
+.serena/
